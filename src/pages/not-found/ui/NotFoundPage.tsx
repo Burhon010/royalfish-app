@@ -1,7 +1,7 @@
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
 import { PageHero } from "@/widgets/page-hero";
-import { useDocumentTitle } from "@/shared/lib/hooks";
+import { useDocumentTitle } from "@/shared/lib/document";
 
 export function NotFoundPage() {
   useDocumentTitle("Страница не найдена — Royal Fish");

@@ -1,7 +1,7 @@
-import { AdminLoginForm } from "@/features/admin-login";
-import logoUrl from "@/shared/assets/logos/logo-circle-480.png";
-import { paths } from "@/shared/config/paths";
-import { useBodyClass, useDocumentTitle } from "@/shared/lib/hooks";
+import { AdminLoginForm } from "./AdminLoginForm";
+import { logoUrl } from "@/shared/ui/logo";
+import { paths } from "@/shared/routes";
+import { useBodyClass, useDocumentTitle } from "@/shared/lib/document";
 
 export function AdminLoginPage() {
   useDocumentTitle("Вход в панель управления — Royal Fish");

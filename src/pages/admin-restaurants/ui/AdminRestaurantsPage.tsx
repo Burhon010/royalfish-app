@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AdminLayout, AdminToast } from "@/widgets/admin-layout";
-import { RestaurantRow } from "@/widgets/restaurant-row";
+import { RestaurantRow } from "./RestaurantRow";
 import { fetchRestaurants, type Restaurant } from "@/entities/restaurant";
 import { isUnauthorized } from "@/shared/api";
 

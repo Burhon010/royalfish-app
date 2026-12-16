@@ -1,0 +1,1 @@
+export { normalizeSearch } from "./search";

@@ -1,5 +1,5 @@
 import { adminApi, partnerApi } from "@/shared/api";
-import type { WholesaleOrder } from "../model/types";
+import type { WholesaleOrder } from "../model/wholesale-order";
 
 export const fetchPartnerOrders = () => partnerApi.get<WholesaleOrder[]>("/api/partners/orders");
 

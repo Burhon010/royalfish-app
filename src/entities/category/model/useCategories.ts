@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchCategories } from "../api/categoryApi";
-import type { Category } from "./types";
+import type { Category } from "./category";
 
 export function useCategories(): Category[] | null {
   const [categories, setCategories] = useState<Category[] | null>(null);

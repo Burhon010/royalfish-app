@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import { ChangePasswordModal } from "@/features/change-password";
+import { ChangePasswordModal } from "./ChangePasswordModal";
 import { fetchAdminMeOrNull, logoutAdmin } from "@/entities/admin-session";
-import logoUrl from "@/shared/assets/logos/logo-circle-480.png";
-import { adminPaths, paths } from "@/shared/config/paths";
-import { useDocumentTitle } from "@/shared/lib/hooks";
+import { logoUrl } from "@/shared/ui/logo";
+import { adminPaths, paths } from "@/shared/routes";
+import { useDocumentTitle } from "@/shared/lib/document";
 import { ToastProvider, useToastState } from "@/shared/lib/toast";
-import { Toast } from "@/shared/ui";
+import { Toast } from "@/shared/ui/toast";
 import { usePendingRestaurants } from "../model/usePendingRestaurants";
 
 const NAV = [

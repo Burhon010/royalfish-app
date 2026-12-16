@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fetchAdminWholesaleOrder, OrderPrintSheet, WarehouseSheet, type WholesaleOrder } from "@/entities/wholesale-order";
-import { useBodyClass, useRobots } from "@/shared/lib/hooks";
+import { useBodyClass, useRobots } from "@/shared/lib/document";
 
 /** Печать / PDF оптового заказа и лист сборки. Только для сотрудников (?src=admin). */
 export function PrintOrderPage() {

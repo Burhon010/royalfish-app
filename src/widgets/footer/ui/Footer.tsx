@@ -1,6 +1,8 @@
-import { SECTION_NAV, WHOLESALE_LINK, type NavItem } from "@/shared/config/navigation";
-import { paths } from "@/shared/config/paths";
-import { Container, Logo, WaveDivider } from "@/shared/ui";
+import { SECTION_NAV, WHOLESALE_LINK, type NavItem } from "@/shared/config";
+import { paths } from "@/shared/routes";
+import { Container } from "@/shared/ui/container";
+import { Logo } from "@/shared/ui/logo";
+import { WaveDivider } from "@/shared/ui/wave-divider";
 import { DeveloperCredit } from "./DeveloperCredit";
 import { FooterNavigation } from "./FooterNavigation";
 

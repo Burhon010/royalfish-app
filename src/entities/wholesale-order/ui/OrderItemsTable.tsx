@@ -1,5 +1,5 @@
-import { blocksWord, formatAmount } from "@/shared/lib/utils";
-import { unitPrice, type WholesaleOrder } from "../model/types";
+import { blocksWord, formatAmount } from "@/shared/lib/format";
+import { unitPrice, type WholesaleOrder } from "../model/wholesale-order";
 
 /** Таблица позиций оптового заказа (+ подтверждённое сотрудником количество). */
 export function OrderItemsTable({ order }: { order: WholesaleOrder }) {

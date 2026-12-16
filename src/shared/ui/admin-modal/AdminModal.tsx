@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useEscapeKey } from "@/shared/lib/hooks";
+import { useEscapeKey } from "@/shared/lib/document";
 
 interface Props {
   open: boolean;

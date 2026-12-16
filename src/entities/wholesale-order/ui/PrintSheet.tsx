@@ -1,5 +1,5 @@
-import { blocksWord, formatAmount, formatDate } from "@/shared/lib/utils";
-import { ORDER_STATUS, type WholesaleOrder } from "../model/types";
+import { blocksWord, formatAmount, formatDate } from "@/shared/lib/format";
+import { ORDER_STATUS, type WholesaleOrder } from "../model/wholesale-order";
 
 /** Печатный бланк оптового заказа (A4). */
 export function OrderPrintSheet({ order: o }: { order: WholesaleOrder }) {

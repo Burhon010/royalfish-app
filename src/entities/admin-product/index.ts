@@ -1,4 +1,4 @@
-export type { AdminProduct, ProductFieldChanges } from "./model/types";
+export type { AdminProduct, ProductFieldChanges } from "./model/admin-product";
 export {
   fetchAdminProducts,
   createProduct,

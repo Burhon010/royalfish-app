@@ -2,11 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchAdminProducts, quickUpdateProduct, type AdminProduct, type ProductFieldChanges } from "@/entities/admin-product";
 import { fetchCategories, type Category } from "@/entities/category";
 import { fetchMe, logoutPartner, type PartnerProfile } from "@/entities/partner";
-import { fetchPartnerCatalog, type PartnerProduct } from "@/entities/partner-product";
-import { fetchRestaurantPrices, type RestaurantPrice } from "@/entities/restaurant-price";
+import { fetchPartnerCatalog } from "../api/catalogApi";
+import { type PartnerProduct } from "./partner-product";
+import { fetchRestaurantPrices, type RestaurantPrice } from "@/entities/restaurant";
 import { fetchPartnerOrders, type WholesaleOrder } from "@/entities/wholesale-order";
 import { isUnauthorized } from "@/shared/api";
-import { paths } from "@/shared/config/paths";
+import { paths } from "@/shared/routes";
 
 export type PortalState =
   | { kind: "loading" }

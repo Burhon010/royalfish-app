@@ -1,6 +1,7 @@
-import type { NavItem } from "@/shared/config/navigation";
-import { useActiveSection } from "@/shared/lib/hooks";
-import { AppLink, Icon } from "@/shared/ui";
+import type { NavItem } from "@/shared/config";
+import { useActiveSection } from "@/shared/lib/viewport";
+import { AppLink } from "@/shared/ui/app-link";
+import { Icon } from "@/shared/ui/icon";
 
 interface DesktopNavigationProps {
   items: NavItem[];

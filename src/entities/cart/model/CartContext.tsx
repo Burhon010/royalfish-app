@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { loadCart, saveCart } from "./storage";
-import type { CartItem } from "./types";
+import type { CartItem } from "./cart";
 
 interface CartContextValue {
   items: CartItem[];

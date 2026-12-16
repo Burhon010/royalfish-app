@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { AdminLayout, AdminToast } from "@/widgets/admin-layout";
-import { mergeOrders, OrderRowView, PortalOrderModal, SiteOrderModal, statusGroup, type OrderRow, type StatusGroup } from "@/widgets/admin-orders";
-import { clearOrders, fetchSiteOrders, updateSiteOrderStatus, type RetailOrderStatus } from "@/entities/retail-order";
+import { mergeOrders, statusGroup, type OrderRow, type StatusGroup } from "../model/orderRows";
+import { OrderRowView } from "./OrderRowView";
+import { PortalOrderModal } from "./PortalOrderModal";
+import { SiteOrderModal } from "./SiteOrderModal";
+import { clearOrders, fetchSiteOrders, updateSiteOrderStatus } from "../api/retailOrderApi";
+import { type RetailOrderStatus } from "../model/site-order";
 import { fetchAdminWholesaleOrders, updateAdminWholesaleOrder } from "@/entities/wholesale-order";
 import { isUnauthorized } from "@/shared/api";
 import { useNotify } from "@/shared/lib/toast";

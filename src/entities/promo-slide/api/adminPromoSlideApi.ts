@@ -1,5 +1,5 @@
 import { adminApi } from "@/shared/api";
-import type { AdminPromoSlide } from "../model/types";
+import type { AdminPromoSlide } from "../model/promo-slide";
 
 const BASE = "/api/admin/promo-slides";
 

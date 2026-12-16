@@ -1,5 +1,5 @@
-import logoUrl from "@/shared/assets/logos/logo-circle-480.png";
-import { STORE_INFO } from "@/shared/config/constants";
+import logoUrl from "./logo-circle-480.png";
+import { STORE_INFO } from "@/shared/config";
 import { AppLink } from "../app-link/AppLink";
 
 interface LogoProps {

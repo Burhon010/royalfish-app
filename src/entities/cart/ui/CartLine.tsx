@@ -1,5 +1,5 @@
-import { QtyStepper } from "@/shared/ui";
-import { formatMoney } from "@/shared/lib/utils";
+import { QtyStepper } from "@/shared/ui/qty-stepper";
+import { formatMoney } from "@/shared/lib/format";
 
 interface CartLineProps {
   name: string;

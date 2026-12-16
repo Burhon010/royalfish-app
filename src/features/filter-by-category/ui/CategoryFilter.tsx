@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { ALL_CATEGORIES, type Category } from "@/entities/category";
-import { Icon } from "@/shared/ui";
+import { Icon } from "@/shared/ui/icon";
 import { useScrollOverflow } from "../model/useScrollOverflow";
 import { useStickyFilterBar } from "../model/useStickyFilterBar";
 

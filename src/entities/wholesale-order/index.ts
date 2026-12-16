@@ -4,7 +4,7 @@ export {
   type WholesaleOrderStatus,
   ORDER_STATUS,
   unitPrice,
-} from "./model/types";
+} from "./model/wholesale-order";
 export {
   fetchPartnerOrders,
   createPartnerOrder,

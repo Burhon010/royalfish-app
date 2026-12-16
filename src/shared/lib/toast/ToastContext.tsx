@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
-import { useToast, type ToastState } from "@/shared/lib/hooks";
+import { useToast, type ToastState } from "./useToast";
 
 interface ToastApi {
   toast: ToastState | null;

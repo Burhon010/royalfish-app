@@ -1,5 +1,5 @@
-import { STORE_INFO } from "@/shared/config/constants";
-import { Icon } from "@/shared/ui";
+import { STORE_INFO } from "@/shared/config";
+import { Icon } from "@/shared/ui/icon";
 
 export function DeveloperCredit() {
   return (

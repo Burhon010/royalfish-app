@@ -1,4 +1,4 @@
-import type { ToastState } from "@/shared/lib/hooks";
+import type { ToastState } from "@/shared/lib/toast";
 
 interface ToastProps {
   toast: ToastState | null;

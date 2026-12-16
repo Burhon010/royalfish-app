@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Icon } from "@/shared/ui";
+import { Icon } from "@/shared/ui/icon";
 
 interface ProductSearchProps {
   value: string;

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { enterRestaurant } from "@/entities/restaurant";
-import { portalAsAdminUrl } from "@/shared/config/paths";
+import { portalAsAdminUrl } from "@/shared/routes";
 import { useNotify } from "@/shared/lib/toast";
 
 /** «Зайти в кабинет ресторана»: открывает кабинет в новой вкладке. */

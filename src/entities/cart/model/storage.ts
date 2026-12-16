@@ -1,4 +1,4 @@
-import type { CartItem } from "./types";
+import type { CartItem } from "./cart";
 
 export function loadCart(key: string): CartItem[] {
   try {

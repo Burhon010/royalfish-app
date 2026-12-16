@@ -1,4 +1,4 @@
-import { adminPaths, paths } from "./paths";
+import { adminPaths, paths } from "@/shared/routes";
 
 export interface NavItem {
   href: string;

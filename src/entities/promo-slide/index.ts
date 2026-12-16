@@ -1,3 +1,10 @@
-export type { PromoSlide, AdminPromoSlide } from "./model/types";
+export type { PromoSlide, AdminPromoSlide } from "./model/promo-slide";
 export { fetchPromoSlides } from "./api/promoSlideApi";
-export * from "./api/adminPromoSlideApi";
+export {
+  fetchAdminSlides,
+  createSlide,
+  setSlideActive,
+  replaceSlideImage,
+  moveSlide,
+  deleteSlide,
+} from "./api/adminPromoSlideApi";

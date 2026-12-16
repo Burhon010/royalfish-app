@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useBodyClass, useEscapeKey } from "@/shared/lib/hooks";
+import { useBodyClass, useEscapeKey } from "@/shared/lib/document";
 import { useCart } from "../model/CartContext";
 
 interface CartPanelProps {

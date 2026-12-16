@@ -1,4 +1,4 @@
-import { adminPaths, paths } from "@/shared/config/paths";
+import { adminPaths, paths } from "@/shared/routes";
 import { createApiClient } from "./http";
 
 /** Запросы кабинета ресторана: при 401 — на страницу входа ресторанов. */

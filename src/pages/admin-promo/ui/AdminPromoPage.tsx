@@ -1,5 +1,5 @@
 import { AdminLayout, AdminToast } from "@/widgets/admin-layout";
-import { PromoManager } from "@/widgets/promo-manager";
+import { PromoManager } from "./PromoManager";
 
 export function AdminPromoPage() {
   return (

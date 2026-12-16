@@ -1,13 +1,13 @@
-import { AboutSection } from "@/widgets/about-section";
-import { CartDrawer } from "@/widgets/cart-drawer";
-import { CatalogSection } from "@/widgets/catalog";
+import { AboutSection } from "./AboutSection";
+import { CartDrawer } from "./CartDrawer";
+import { CatalogSection } from "./CatalogSection";
 import { ContactInfo } from "@/widgets/contact-info";
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
-import { HomeHero } from "@/widgets/home-hero";
-import { PromoSlider } from "@/widgets/promo-slider";
+import { HomeHero } from "./HomeHero";
+import { PromoSlider } from "./PromoSlider";
 import { CartProvider } from "@/entities/cart";
-import { useDocumentTitle } from "@/shared/lib/hooks";
+import { useDocumentTitle } from "@/shared/lib/document";
 
 export function HomePage() {
   useDocumentTitle("Royal Fish — охлаждённая рыба и морские деликатесы в Душанбе");

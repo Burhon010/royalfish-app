@@ -1,4 +1,4 @@
-import { Icon } from "@/shared/ui";
+import { Icon } from "@/shared/ui/icon";
 import { useCart } from "../model/CartContext";
 
 /** Плавающая кнопка корзины со счётчиком. */

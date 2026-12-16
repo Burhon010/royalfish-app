@@ -1,7 +1,10 @@
-import { BurgerButton, MobileMenu, useMobileMenu } from "@/features/mobile-menu";
-import { INNER_NAV, SECTION_NAV, STAFF_LINK, WHOLESALE_LINK, type NavItem } from "@/shared/config/navigation";
-import { useScrolled } from "@/shared/lib/hooks";
-import { Container, Logo } from "@/shared/ui";
+import { BurgerButton } from "./BurgerButton";
+import { MobileMenu } from "./MobileMenu";
+import { useMobileMenu } from "../model/useMobileMenu";
+import { INNER_NAV, SECTION_NAV, STAFF_LINK, WHOLESALE_LINK, type NavItem } from "@/shared/config";
+import { useScrolled } from "@/shared/lib/viewport";
+import { Container } from "@/shared/ui/container";
+import { Logo } from "@/shared/ui/logo";
 import { DesktopNavigation } from "./DesktopNavigation";
 
 interface HeaderProps {

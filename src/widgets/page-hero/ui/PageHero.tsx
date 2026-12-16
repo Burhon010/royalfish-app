@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { AppLink, Container, WaveDivider } from "@/shared/ui";
+import { AppLink } from "@/shared/ui/app-link";
+import { Container } from "@/shared/ui/container";
+import { WaveDivider } from "@/shared/ui/wave-divider";
 
 interface PageHeroProps {
   back: { href: string; label: string };

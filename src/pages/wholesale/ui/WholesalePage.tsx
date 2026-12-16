@@ -2,13 +2,13 @@ import { ContactInfo } from "@/widgets/contact-info";
 import { Footer } from "@/widgets/footer";
 import { Header } from "@/widgets/header";
 import { PageHero } from "@/widgets/page-hero";
-import { PartnerStrip } from "@/widgets/partner-strip";
-import { WholesaleCatalog } from "@/widgets/wholesale-catalog";
-import { WholesaleRequestDrawer } from "@/widgets/wholesale-request";
+import { PartnerStrip } from "./PartnerStrip";
+import { WholesaleCatalog } from "./WholesaleCatalog";
+import { WholesaleRequestDrawer } from "./WholesaleRequestDrawer";
 import { CartProvider } from "@/entities/cart";
-import { useWholesaleProducts } from "@/entities/wholesale-product";
-import { paths } from "@/shared/config/paths";
-import { useDocumentTitle, useRobots } from "@/shared/lib/hooks";
+import { useWholesaleProducts } from "../model/useWholesaleProducts";
+import { paths } from "@/shared/routes";
+import { useDocumentTitle, useRobots } from "@/shared/lib/document";
 
 export function WholesalePage() {
   useDocumentTitle("Royal Fish — оптовые поставки для ресторанов в Душанбе");

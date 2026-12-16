@@ -1,6 +1,6 @@
-import { STORE_INFO } from "@/shared/config/constants";
-import type { NavItem } from "@/shared/config/navigation";
-import { AppLink } from "@/shared/ui";
+import { STORE_INFO } from "@/shared/config";
+import type { NavItem } from "@/shared/config";
+import { AppLink } from "@/shared/ui/app-link";
 
 export function FooterNavigation({ items }: { items: NavItem[] }) {
   return (

@@ -1,5 +1,5 @@
 import { http, partnerApi } from "@/shared/api";
-import type { PartnerProfile, RegisterPayload } from "../model/types";
+import type { PartnerProfile, RegisterPayload } from "../model/partner";
 
 /** Текущий профиль; null — не вошли (без перенаправления). */
 export const fetchMeOrNull = () => http.get<PartnerProfile>("/api/partners/me").catch(() => null);

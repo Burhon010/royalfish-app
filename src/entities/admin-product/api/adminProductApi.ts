@@ -1,5 +1,5 @@
 import { adminApi } from "@/shared/api";
-import type { AdminProduct, ProductFieldChanges } from "../model/types";
+import type { AdminProduct, ProductFieldChanges } from "../model/admin-product";
 
 const num = (v: unknown) => (v === null || v === undefined || v === "" ? null : Number(v));
 

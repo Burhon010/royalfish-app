@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { AdminLayout, AdminToast } from "@/widgets/admin-layout";
-import { AdminProductRow } from "@/widgets/admin-products";
-import { ProductFormModal } from "@/features/edit-product";
-import { CategoriesModal } from "@/features/manage-categories";
+import { AdminProductRow } from "./AdminProductRow";
+import { ProductFormModal } from "./ProductFormModal";
+import { CategoriesModal } from "./CategoriesModal";
 import { deleteProduct, fetchAdminProducts, quickUpdateProduct, type AdminProduct } from "@/entities/admin-product";
 import { ALL_CATEGORIES, fetchCategories, type Category } from "@/entities/category";
 import { useNotify } from "@/shared/lib/toast";

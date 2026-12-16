@@ -13,9 +13,9 @@ import {
   type RestaurantDetail,
 } from "@/entities/restaurant";
 import { isUnauthorized } from "@/shared/api";
-import { adminPaths } from "@/shared/config/paths";
+import { adminPaths } from "@/shared/routes";
 import { useNotify } from "@/shared/lib/toast";
-import { formatDate } from "@/shared/lib/utils";
+import { formatDate } from "@/shared/lib/format";
 
 /** Быстрые действия по статусу ресторана. */
 const QUICK: Record<AccountStatus, { label: string; status: AccountStatus; primary: boolean }[]> = {

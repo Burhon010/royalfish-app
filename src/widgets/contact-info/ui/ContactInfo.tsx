@@ -1,5 +1,5 @@
-import { STORE_INFO } from "@/shared/config/constants";
-import { Container } from "@/shared/ui";
+import { STORE_INFO } from "@/shared/config";
+import { Container } from "@/shared/ui/container";
 import { InfoCard } from "./InfoCard";
 
 export function ContactInfo() {

@@ -1,5 +1,5 @@
 import { adminApi } from "@/shared/api";
-import type { Restaurant, RestaurantChanges, RestaurantDetail } from "../model/types";
+import type { Restaurant, RestaurantChanges, RestaurantDetail } from "../model/restaurant";
 
 export const fetchRestaurants = () => adminApi.get<Restaurant[]>("/api/admin/restaurants");
 export const fetchRestaurant = (id: number) => adminApi.get<RestaurantDetail>(`/api/admin/restaurants/${id}`);
