@@ -1,6 +1,6 @@
 # Royal Fish — фронтенд на React (Feature-Sliced Design)
 
-Vite + React 19 + TypeScript. Бэкенд — Express в корне репозитория (`server/`), он же раздаёт собранный фронтенд.
+Vite + React 19 + TypeScript. Исходники — в `src/`, бэкенд — Express в `server/`, он же раздаёт собранный фронтенд из `dist/`.
 
 ## Две точки входа
 
@@ -14,22 +14,23 @@ Vite + React 19 + TypeScript. Бэкенд — Express в корне репоз�
 ## Разработка
 
 ```bash
-npm run dev          # в корне: Express (API) на :3000
-npm run dev:client   # в корне: Vite на :5173 (проксирует /api на :3000)
+npm install
+npm run dev          # Express (API) на :3000
+npm run dev:client   # Vite на :5173 (проксирует /api на :3000)
 ```
 
 ## Сборка и деплой
 
 ```bash
-npm run build        # в корне: ставит зависимости client/ и собирает client/dist
-npm start            # Express отдаёт client/dist + API
+npm run build        # проверка типов + сборка в dist/
+npm start            # Express отдаёт dist/ + API
 ```
 
-- **Vercel**: `vercel.json` уже настроен — `buildCommand: npm run build`, `outputDirectory: client/dist`,
+- **Vercel**: `vercel.json` уже настроен — `buildCommand: npm run build`, `outputDirectory: dist`,
   SPA-переписывания и 301-редиректы со старых адресов (`wholesale.html` → `/wholesale` и т.д.).
-- **Render / VPS**: команда сборки должна включать `npm run build` (например, `npm install && npm run build`).
+- **Render / VPS**: команда сборки — `npm install --include=dev && npm run build` (Vite и TypeScript — devDependencies).
 
-Фото товаров, логотип, `robots.txt`, `sitemap.xml` лежат в корневом `public/` — Vite копирует их в сборку.
+Фото товаров, логотип, `robots.txt`, `sitemap.xml` лежат в `public/` — Vite копирует их в сборку.
 
 ## Слои
 

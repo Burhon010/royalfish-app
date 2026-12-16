@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 /* ============================================================
-   Раздача фронтенда (React-сборка client/dist).
+   Раздача фронтенда (React-сборка dist/, исходники в src/).
 
    Сайт и панель управления — две точки входа Vite:
      index.html — витрина, опт, кабинет ресторана, печать заказа;
@@ -15,10 +15,10 @@ const path = require("path");
    на новые — ссылки в закладках и сообщениях продолжают работать.
    ============================================================ */
 
-const DIST = path.join(__dirname, "..", "client", "dist");
+const DIST = path.join(__dirname, "..", "dist");
 const PUBLIC = path.join(__dirname, "..", "public");
 
-// пути React-приложения сайта (см. client/src/shared/config/paths.ts)
+// пути React-приложения сайта (см. src/shared/config/paths.ts)
 const SITE_ROUTES = new Set(["/", "/wholesale", "/partner/login", "/partner/register", "/portal", "/print-order"]);
 const NOINDEX = {
   "/wholesale": "noindex, follow",

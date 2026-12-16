@@ -33,7 +33,7 @@ function createApp() {
   app.use(
     helmet({
       // Точечная CSP под реально используемые ресурсы проекта (проверено
-      // по всему фронтенду: React-сборка client/dist) — без unsafe-inline
+      // по всему фронтенду: React-сборка dist/) — без unsafe-inline
       // и unsafe-eval, они не нужны:
       //   - инлайн-атрибутов style="" и инлайн-обработчиков (onclick и т.п.)
       //     в разметке нет, весь CSS — внешние файлы сборки + Google Fonts;
@@ -133,7 +133,7 @@ function createApp() {
     res.status(500).json({ error: "Внутренняя ошибка сервера. Попробуйте ещё раз." });
   });
 
-  // фронтенд (React-сборка client/dist): сайт, кабинет ресторана, панель управления
+  // фронтенд (React-сборка dist/): сайт, кабинет ресторана, панель управления
   mountFrontend(app);
 
   return app;

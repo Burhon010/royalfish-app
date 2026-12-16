@@ -1,8 +1,11 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-// Express (npm run dev в корне проекта) работает на :3000 и отдаёт API.
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+
+// Express (npm run dev) работает на :3000 и отдаёт API.
 const BACKEND = "http://localhost:3000";
 
 /** В разработке /admin и /admin/* отдаёт admin.html (вторая точка входа). */
@@ -23,11 +26,11 @@ function adminEntryFallback(): Plugin {
 
 export default defineConfig({
   plugins: [react(), adminEntryFallback()],
-  // public/ в корне репозитория — фото товаров, логотип, robots.txt, sitemap.xml:
+  // public/ — фото товаров, логотип, robots.txt, sitemap.xml:
   // в разработке отдаются как есть, при сборке копируются в dist/
-  publicDir: path.resolve(__dirname, "../public"),
+  publicDir: path.resolve(ROOT, "public"),
   resolve: {
-    alias: { "@": path.resolve(__dirname, "src") },
+    alias: { "@": path.resolve(ROOT, "src") },
   },
   server: {
     port: 5173,
@@ -39,8 +42,8 @@ export default defineConfig({
     outDir: "dist",
     rollupOptions: {
       input: {
-        site: path.resolve(__dirname, "index.html"),
-        admin: path.resolve(__dirname, "admin.html"),
+        site: path.resolve(ROOT, "index.html"),
+        admin: path.resolve(ROOT, "admin.html"),
       },
     },
   },
