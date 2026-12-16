@@ -22,8 +22,12 @@ export function PromoSlider() {
               <div key={slide.id} className={`promo-slide${i === current ? " is-active" : ""}`}>
                 <img
                   src={optimizeCloudinaryUrl(slide.image, 1200)}
+                  srcSet={`${optimizeCloudinaryUrl(slide.image, 800)} 800w, ${optimizeCloudinaryUrl(slide.image, 1200)} 1200w`}
+                  sizes="(max-width: 900px) 100vw, 860px"
                   alt={slide.title || "Реклама"}
                   loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
                 />
               </div>
             ))}

@@ -12,7 +12,13 @@ export function productImageUrl(image: string | null | undefined, width = 700): 
   return optimizeCloudinaryUrl(image, width);
 }
 
-/** Маленькая превьюшка (корзина, таблицы). */
+/**
+ * Маленькая превьюшка (корзина, таблицы, админка).
+ * Фото каталога — облегчённая webp (~25 КБ вместо ~80 КБ jpg),
+ * Cloudinary — уменьшенная до нужной ширины.
+ */
 export function productThumbUrl(image: string | null | undefined, width = 150): string | null {
-  return image ? optimizeCloudinaryUrl(image, width) : null;
+  if (!image) return null;
+  if (isCutImage(image)) return productImageUrl(image);
+  return optimizeCloudinaryUrl(image, width);
 }

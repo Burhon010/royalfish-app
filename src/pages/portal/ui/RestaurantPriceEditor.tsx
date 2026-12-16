@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { defaultBlockPrice, defaultUnits, updateRestaurantPrice, type RestaurantPrice } from "@/entities/restaurant";
 import { isUnauthorized } from "@/shared/api";
 import { formatAmount, round2 } from "@/shared/lib/format";
-import { optimizeCloudinaryUrl } from "@/shared/lib/images";
+import { productThumbUrl } from "@/shared/lib/images";
 import { Modal } from "@/shared/ui/modal";
 import { defaultBlockFor, parseUnits } from "../model/priceMath";
 
@@ -90,7 +90,7 @@ export function RestaurantPriceEditor({ restaurantId, price: p, onClose, onSaved
     <Modal open title="Цена для ресторана" onClose={onClose} size="mid">
       <form className="pform pf-form" noValidate onSubmit={submit}>
         <div className="pf-product">
-          <div className="pf-thumb">{p.image && <img src={optimizeCloudinaryUrl(p.image, 200)} alt="" />}</div>
+          <div className="pf-thumb">{p.image && <img src={productThumbUrl(p.image, 200) ?? ""} alt="" />}</div>
           <div>
             <p className="pf-product-name">
               {p.name} · {p.weight}

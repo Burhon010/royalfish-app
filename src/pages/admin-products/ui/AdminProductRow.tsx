@@ -1,6 +1,6 @@
 import type { AdminProduct } from "@/entities/admin-product";
 import { formatPrice } from "@/shared/lib/format";
-import { optimizeCloudinaryUrl } from "@/shared/lib/images";
+import { productThumbUrl } from "@/shared/lib/images";
 
 interface Props {
   product: AdminProduct;
@@ -30,7 +30,7 @@ export function AdminProductRow({ product: p, channel, categoryName, onToggle, o
     <div className={`product-row${p.inStock ? "" : " is-out"}`} data-id={p.id}>
       {p.image ? (
         <div className="row-thumb">
-          <img src={optimizeCloudinaryUrl(p.image, 150)} alt="" />
+          <img src={productThumbUrl(p.image) ?? ""} alt="" loading="lazy" decoding="async" />
         </div>
       ) : (
         <div className="row-thumb is-empty">Нет фото</div>

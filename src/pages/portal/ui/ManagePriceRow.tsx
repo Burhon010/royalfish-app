@@ -1,7 +1,7 @@
 import type { AdminProduct } from "@/entities/admin-product";
 import type { RestaurantPrice } from "@/entities/restaurant";
 import { formatAmount } from "@/shared/lib/format";
-import { optimizeCloudinaryUrl } from "@/shared/lib/images";
+import { productThumbUrl } from "@/shared/lib/images";
 import { Switch } from "@/shared/ui/switch";
 
 interface Props {
@@ -20,7 +20,7 @@ export function ManagePriceRow({ price: m, product, categoryName, onToggle, onEd
     <div className={`mrow${m.hidden ? " is-hidden" : ""}`} data-id={m.productId}>
       {m.image ? (
         <div className="mrow-thumb">
-          <img src={optimizeCloudinaryUrl(m.image, 150)} alt="" loading="lazy" />
+          <img src={productThumbUrl(m.image) ?? ""} alt="" loading="lazy" decoding="async" />
         </div>
       ) : (
         <div className="mrow-thumb is-empty">Нет фото</div>

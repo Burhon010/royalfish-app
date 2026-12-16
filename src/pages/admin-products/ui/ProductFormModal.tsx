@@ -3,7 +3,7 @@ import { createProduct, updateProduct, type AdminProduct } from "@/entities/admi
 import type { Category } from "@/entities/category";
 import { useNotify } from "@/shared/lib/toast";
 import { formatPrice, round2 } from "@/shared/lib/format";
-import { optimizeCloudinaryUrl } from "@/shared/lib/images";
+import { productThumbUrl } from "@/shared/lib/images";
 import { AdminModal } from "@/shared/ui/admin-modal";
 import { useProductForm } from "../model/useProductForm";
 
@@ -63,7 +63,7 @@ export function ProductFormModal({ open, product, categories, onClose, onSaved }
       <form className="product-form" onSubmit={submit}>
         <div className="photo-field">
           <div className="photo-preview">
-            {form.preview ? <img src={optimizeCloudinaryUrl(form.preview, 200)} alt="" /> : <span>Нет фото</span>}
+            {form.preview ? <img src={productThumbUrl(form.preview, 200) ?? ""} alt="" /> : <span>Нет фото</span>}
           </div>
           <div className="photo-actions">
             <label className="btn-outline photo-upload-btn">
