@@ -94,7 +94,7 @@
       "destination": "/admin.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/(wholesale|partner/login|partner/register|portal|print-order)",
       "destination": "/index.html"
     }
   ],

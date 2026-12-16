@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,8 +25,22 @@ function adminEntryFallback(): Plugin {
   };
 }
 
+
+// Vercel отдаёт dist/404.html с кодом 404 для неизвестных адресов.
+// Это копия index.html: React сам покажет страницу «не найдено».
+function notFoundPage(): Plugin {
+  return {
+    name: "not-found-page",
+    apply: "build",
+    closeBundle() {
+      const dist = path.resolve(ROOT, "dist");
+      fs.copyFileSync(path.join(dist, "index.html"), path.join(dist, "404.html"));
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), adminEntryFallback()],
+  plugins: [react(), adminEntryFallback(), notFoundPage()],
   // public/ — фото товаров, логотип, robots.txt, sitemap.xml:
   // в разработке отдаются как есть, при сборке копируются в dist/
   publicDir: path.resolve(ROOT, "public"),
