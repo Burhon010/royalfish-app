@@ -3,10 +3,13 @@ const crypto = require("crypto");
 const SECRET = process.env.SESSION_SECRET || "insecure-dev-secret-change-me";
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 часов
 
-if (SECRET === "insecure-dev-secret-change-me" && process.env.NODE_ENV === "production") {
-  console.warn(
-    "[внимание] SESSION_SECRET не задан в .env — используется небезопасное значение по умолчанию!"
-  );
+if (process.env.NODE_ENV === "production") {
+  if (!process.env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET не задан. В production сервер не запускается без секрета сессий.");
+  }
+  if (process.env.SESSION_SECRET.length < 32) {
+    console.warn("[внимание] SESSION_SECRET короче 32 символов — лучше заменить на длинный случайный.");
+  }
 }
 
 function base64url(input) {

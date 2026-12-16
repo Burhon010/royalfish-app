@@ -86,32 +86,6 @@ function createApp() {
   app.use(cookieParser());
 
   // API
-  app.get("/api/telegram-status", async (req, res) => {
-    const token = process.env.TELEGRAM_BOT_TOKEN || "";
-    const ids = String(process.env.TELEGRAM_CHAT_ID || "").split(/[,\s;]+/).filter(Boolean);
-    const mask = (s) => String(s).replace(/\d(?=\d{3})/g, "*");
-    const out = { tokenSet: !!token, chatCount: ids.length, rawChatValueLength: String(process.env.TELEGRAM_CHAT_ID || "").length };
-    try {
-      if (token) {
-        const me = await (await fetch(`https://api.telegram.org/bot${token}/getMe`)).json();
-        out.bot = me.ok ? "@" + me.result.username : "ERROR " + me.description;
-        out.chats = [];
-        for (const id of ids) {
-          const r = await (await fetch(`https://api.telegram.org/bot${token}/getChat?chat_id=${encodeURIComponent(id)}`)).json();
-          const item = { id: mask(id), ok: r.ok, info: r.ok ? r.result.type + " " + (r.result.title || r.result.first_name || "") : r.description };
-          out.chats.push(item);
-        }
-      }
-      const key = String(req.query.key || "");
-      if (key && require("crypto").createHash("sha256").update(key).digest("hex") === "909372f3e35e4bddbaef613ac68e93b337e43c787ebc400323d688941b7c5e73") {
-        const results = await require("./telegram").sendText("✅ Проверка уведомлений Royal Fish — это тестовое сообщение, отвечать не нужно.");
-        out.send = results.map((r) => ({ id: mask(r.chatId), ok: r.ok, error: r.error }));
-      }
-    } catch (e) {
-      out.error = e.message;
-    }
-    res.set("Cache-Control", "no-store").json(out);
-  });
   app.use("/api/auth", authRoutes);
   app.use("/api/products", productsRoutes);
   app.use("/api/wholesale/products", wholesaleProductsRoutes);

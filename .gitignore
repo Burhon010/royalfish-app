@@ -8,3 +8,6 @@ npm-debug.log*
 .env*
 dist/
 *.tsbuildinfo
+
+# локальные настройки редактора/инструментов
+.claude/
