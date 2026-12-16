@@ -1,5 +1,4 @@
 const express = require("express");
-const path = require("path");
 const cookieParser = require("cookie-parser");
 const helmet = require("helmet");
 
@@ -15,6 +14,7 @@ const ordersRoutes = require("./routes/orders.routes");
 const adminOrdersRoutes = require("./routes/admin-orders.routes");
 const promoSlidesRoutes = require("./routes/promo-slides.routes");
 const adminPromoSlidesRoutes = require("./routes/admin-promo-slides.routes");
+const { mountFrontend } = require("./frontend");
 
 /* ============================================================
    Сборка Express-приложения без запуска сервера.
@@ -33,13 +33,12 @@ function createApp() {
   app.use(
     helmet({
       // Точечная CSP под реально используемые ресурсы проекта (проверено
-      // по всему фронтенду: public/ и public/admin/) — без unsafe-inline
+      // по всему фронтенду: React-сборка client/dist) — без unsafe-inline
       // и unsafe-eval, они не нужны:
-      //   - инлайн-стилей/атрибутов style="" и инлайн-обработчиков
-      //     (onclick и т.п.) в разметке нет вообще, весь CSS — внешние
-      //     файлы (styles.css/admin.css) + Google Fonts;
-      //   - весь JS — только свои файлы (script.js, admin.js и т.д.),
-      //     ни одного инлайн-<script> с кодом и ни одного eval/Function;
+      //   - инлайн-атрибутов style="" и инлайн-обработчиков (onclick и т.п.)
+      //     в разметке нет, весь CSS — внешние файлы сборки + Google Fonts;
+      //   - весь JS — только свои бандлы Vite (assets/*.js), ни одного
+      //     инлайн-<script> с кодом и ни одного eval/Function;
       //     <script type="application/ld+json"> в index.html — не код,
       //     браузеры не применяют к нему script-src;
       //   - все fetch() идут на собственные /api/... (same-origin).
@@ -86,9 +85,6 @@ function createApp() {
   app.use(express.urlencoded({ extended: true }));
   app.use(cookieParser());
 
-  // статические файлы сайта (каталог, админ-панель, ассеты)
-  app.use(express.static(path.join(__dirname, "..", "public")));
-
   // API
   app.get("/api/telegram-status", async (req, res) => {
     const token = process.env.TELEGRAM_BOT_TOKEN || "";
@@ -131,19 +127,14 @@ function createApp() {
   app.use("/api/promo-slides", promoSlidesRoutes);
   app.use("/api/admin/promo-slides", adminPromoSlidesRoutes);
 
-  // удобный редирект: royalfish.tj/admin -> страница входа
-  app.get("/admin", (req, res) => res.redirect("/admin/login.html"));
-
   // единый обработчик ошибок для /api/* — отдаём JSON, а не HTML-страницу с трейсом
   app.use("/api", (err, req, res, next) => {
     console.error("[api error]", err);
     res.status(500).json({ error: "Внутренняя ошибка сервера. Попробуйте ещё раз." });
   });
 
-  // 404 — отдаём главную страницу каталога
-  app.use((req, res) => {
-    res.status(404).sendFile(path.join(__dirname, "..", "public", "index.html"));
-  });
+  // фронтенд (React-сборка client/dist): сайт, кабинет ресторана, панель управления
+  mountFrontend(app);
 
   return app;
 }

@@ -1,15 +1,150 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale.html",
+      "destination": "/wholesale",
+      "permanent": true
+    },
+    {
+      "source": "/partner-login.html",
+      "destination": "/partner/login",
+      "permanent": true
+    },
+    {
+      "source": "/partner-register.html",
+      "destination": "/partner/register",
+      "permanent": true
+    },
+    {
+      "source": "/portal.html",
+      "destination": "/portal",
+      "permanent": true
+    },
+    {
+      "source": "/print-order.html",
+      "destination": "/print-order",
+      "permanent": true
+    },
+    {
+      "source": "/admin/login.html",
+      "destination": "/admin/login",
+      "permanent": true
+    },
+    {
+      "source": "/admin/dashboard.html",
+      "destination": "/admin/products",
+      "permanent": true
+    },
+    {
+      "source": "/admin/orders.html",
+      "destination": "/admin/orders",
+      "permanent": true
+    },
+    {
+      "source": "/admin/wholesale-orders.html",
+      "destination": "/admin/orders",
+      "permanent": true
+    },
+    {
+      "source": "/admin/promo.html",
+      "destination": "/admin/promo",
+      "permanent": true
+    },
+    {
+      "source": "/admin/restaurants.html",
+      "destination": "/admin/restaurants",
+      "permanent": true
+    },
+    {
+      "source": "/admin/restaurant.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>\\d+)"
+        }
+      ],
+      "destination": "/admin/restaurants/:id",
+      "permanent": true
+    },
+    {
+      "source": "/admin/restaurant.html",
+      "destination": "/admin/restaurants",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/((?!api/).*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src-attr 'none'" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src-attr 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)-([A-Za-z0-9_-]{8}).(js|css|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(wholesale|partner/login|partner/register)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/(portal|print-order|admin|admin/.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
